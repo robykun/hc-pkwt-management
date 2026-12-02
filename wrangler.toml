@@ -1,0 +1,9 @@
+name = "hc-pkwt-management"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hc-pkwt-db"
+database_id = "6e390e98-f3cb-49b9-a99a-655dda5aabf3"
+migrations_dir = "migrations"

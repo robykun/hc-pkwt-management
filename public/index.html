@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>HC PKWT Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>:root{--navy:#142b4a;--blue:#3169c8;--ink:#1d2b3d;--muted:#8290a3;--line:#e9edf3;--bg:#f5f7fb;--amber:#d58b19;--green:#23956b;--red:#d85b5b;--violet:#7964c8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink);font-size:14px}.app-shell{min-height:100vh;display:flex}.sidebar{width:246px;background:#142b4a;color:#fff;padding:27px 18px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 43px}.brand-mark{width:40px;height:40px;border-radius:12px;background:#477fce;display:grid;place-items:center;font-family:Manrope;font-weight:800}.brand b{font-family:Manrope;letter-spacing:1.2px;font-size:14px}.brand b span{color:#79a8eb}.brand small,.sidebar-bottom small{display:block;color:#9eafc5;font-size:10px;margin-top:3px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#8296b1;padding:0 12px 12px}.nav-item{width:100%;border:0;background:transparent;color:#aebed2;padding:13px 14px;text-align:left;border-radius:9px;font:600 13px 'DM Sans';cursor:pointer;margin-bottom:5px}.nav-item span{display:inline-block;width:27px;font-size:17px}.nav-item.active,.nav-item:hover{background:#24436a;color:#fff}.side-note{margin-top:48px;border:1px solid #385372;border-radius:12px;padding:15px 14px;background:#1a3557}.side-note-icon{font-size:21px;color:#8eb5f0;margin-bottom:10px}.side-note b{font-size:12px}.side-note p{font-size:11px;line-height:1.6;color:#aabbd0;margin-bottom:0}.sidebar-bottom{margin-top:auto;border-top:1px solid #38506d;padding:18px 4px 0;display:flex;align-items:center;gap:10px;font-size:11px}.avatar{width:33px;height:33px;border-radius:50%;background:#3d6695;display:grid;place-items:center;font-weight:700}.online{width:7px;height:7px;background:#48c68b;border-radius:50%;margin-left:auto}.main{padding:29px 34px 18px;max-width:1600px;width:calc(100% - 246px);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.eyebrow{font-size:9px;letter-spacing:1.4px;font-weight:700;color:#9aa7b7}.eyebrow span{color:#557ab0}.topbar h1{font:800 25px Manrope;margin:6px 0 0}.top-actions{display:flex;align-items:center;gap:12px}.today{font-size:11px;color:#77869a;margin-right:7px}.icon-btn,.close-btn{border:1px solid var(--line);background:white;border-radius:9px;width:37px;height:37px;font-size:20px;color:#68788d;cursor:pointer}.primary-btn{border:0;background:#3169c8;color:#fff;border-radius:8px;padding:11px 15px;font:600 12px 'DM Sans';cursor:pointer;box-shadow:0 4px 10px #3169c81c}.primary-btn:hover{background:#2458ad}.welcome{background:linear-gradient(105deg,#eaf2ff,#f3f7ff 70%,#e5efff);border:1px solid #e1ebfa;border-radius:13px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;margin-bottom:19px}.welcome-tag{font-size:9px;letter-spacing:1.5px;color:#4e78b8;font-weight:700}.welcome h2{font:800 21px Manrope;margin:8px 0 5px;color:#203d63}.welcome h2 span{color:#e7a332}.welcome p{color:#7588a1;font-size:12px;margin:0}.welcome-art{font-size:75px;color:#9cb9e4;opacity:.6;margin-right:32px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat-card,.panel{background:#fff;border:1px solid #edf0f5;border-radius:12px;box-shadow:0 3px 14px #253d5b05}.stat-card{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#78869a;font-size:11px;font-weight:600}.stat-icon{font-style:normal;width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:16px}.blue{background:#eaf1ff;color:#3974cf}.amber{background:#fff4df;color:#ce8b24}.violet{background:#f0edff;color:#7b68c8}.red{background:#ffeded;color:#d65b5b}.green{background:#e5f7ef;color:#26986e}.stat-card strong{display:block;font:800 27px Manrope;margin:11px 0 2px}.stat-card small{font-size:10px;color:#9aa6b5}.content-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:16px}.panel{padding:19px 19px 12px;min-width:0}.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-heading h3{font:700 14px Manrope;margin:0 0 5px}.panel-heading p{margin:0;color:#99a4b2;font-size:10px}.text-btn{border:0;background:transparent;color:#3169c8;font:600 11px 'DM Sans';cursor:pointer}.table-wrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#9aa6b5;font-size:9px;letter-spacing:.6px;font-weight:700;padding:11px 9px;border-bottom:1px solid #edf0f4}td{padding:13px 9px;border-bottom:1px solid #f0f2f6;font-size:10px;color:#647286}tbody tr:last-child td{border-bottom:0}.person-cell b{display:block;color:#26374b;font-size:11px}.person-cell small{font-size:9px;color:#9aa6b5}.days{font-weight:700}.status,.stage{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700}.status.urgent{background:#fff0e8;color:#cf6d35}.status.warning{background:#fff6df;color:#b77b19}.status.normal{background:#edf3ff;color:#4776bd}.status.done{background:#e6f7ef;color:#278b67}.status.expired{background:#ffe9e9;color:#c34f4f}.stage{background:#f0edff;color:#7964c8}.row-action{border:0;background:transparent;color:#5079b6;font-size:17px;cursor:pointer}.empty{text-align:center;padding:32px 10px;color:#9aa6b5;font-size:11px}.timeline-panel{padding-bottom:20px}.timeline{padding:6px 0 0 3px}.timeline-item{display:flex;gap:12px;position:relative;padding-bottom:22px}.timeline-item:not(:last-child):before{content:'';position:absolute;left:14px;top:29px;height:calc(100% - 20px);border-left:1px dashed #dce3ec}.timeline-dot{z-index:1;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}.timeline-item b{font-size:11px;display:block;margin:2px 0 4px}.timeline-item small{display:block;color:#99a4b2;font-size:9px}.timeline-pill{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:12px;font-size:8px;font-weight:700}.amber-pill{background:#fff5e2;color:#bd821e}.blue-pill{background:#edf3ff;color:#4776bd}.violet-pill{background:#f0edff;color:#7964c8}.green-pill{background:#e6f7ef;color:#278b67}.toolbar{display:flex;gap:10px;margin:0 0 15px}.toolbar input{max-width:320px;flex:1}.toolbar input,.toolbar select,input,textarea,select{font:11px 'DM Sans';border:1px solid #e5eaf0;border-radius:7px;padding:10px 11px;color:#35465a;outline:none;background:white}.toolbar input:focus,input:focus,textarea:focus,select:focus{border-color:#8eb0e6;box-shadow:0 0 0 3px #eaf1ff}.toolbar select{min-width:150px}.employee-heading{margin-bottom:18px}footer{text-align:right;color:#aeb7c3;font-size:8px;letter-spacing:1px;margin-top:19px}footer span{color:#4b83d0;margin:0 5px}.modal-backdrop{position:fixed;inset:0;background:#15253c80;display:grid;place-items:center;padding:20px;z-index:10}.modal{background:#fff;border-radius:14px;width:min(480px,100%);padding:23px;box-shadow:0 20px 70px #12243d40}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.modal-head h2{font:800 19px Manrope;margin:6px 0 0}.close-btn{border:0;background:#f4f6f9;font-size:23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-grid label{font-size:10px;font-weight:700;color:#647286}.form-grid label b{color:#d65b5b}.form-grid input{display:block;width:100%;margin-top:7px}.form-grid .full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.secondary-btn{border:1px solid #e3e8ef;background:white;color:#65748a;padding:10px 15px;border-radius:8px;font:600 11px 'DM Sans';cursor:pointer}.detail-modal{width:min(620px,100%);max-height:90vh;overflow:auto}.muted{color:#96a2b1;font-size:11px;margin:6px 0}.detail-block{border:1px solid #edf0f4;border-radius:10px;padding:14px;margin-bottom:11px}.detail-block h4{font:700 12px Manrope;margin:0 0 12px}.detail-block label{font-size:10px;color:#738197;display:block;margin-bottom:10px}.detail-block input,.detail-block select,.detail-block textarea{display:block;width:100%;margin-top:6px}.detail-block textarea{min-height:65px;resize:vertical}.detail-save{width:100%;margin-top:5px}.toast{position:fixed;bottom:25px;right:25px;background:#193657;color:#fff;padding:12px 17px;border-radius:8px;font-size:11px;box-shadow:0 8px 25px #12243d30;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}[hidden]{display:none!important}@media(max-width:1050px){.sidebar{width:210px}.main{width:calc(100% - 210px);padding:24px 20px}.content-grid{grid-template-columns:1fr}.timeline{display:grid;grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.sidebar{width:62px;padding:18px 8px}.brand{padding:0 3px 35px}.brand>div:last-child,.nav-label,.nav-item:not(.active),.nav-item.active{font-size:0}.brand-mark{width:40px}.nav-item{padding:12px 8px;text-align:center}.nav-item span{font-size:18px;width:auto}.side-note,.sidebar-bottom>div:not(.avatar),.online{display:none}.sidebar-bottom{justify-content:center}.main{width:calc(100% - 62px);padding:20px 13px}.topbar{align-items:flex-start}.topbar h1{font-size:20px}.today{display:none}.top-actions{gap:6px}.top-actions .primary-btn{font-size:0;padding:10px}.top-actions .primary-btn:after{content:'＋';font-size:17px}.welcome{padding:18px}.welcome-art{font-size:48px;margin:0}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:23px}.panel{padding:14px 11px}.timeline{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.toolbar{flex-direction:column}.toolbar input{max-width:none}}
+
+.heading-actions{display:flex;gap:8px;align-items:center}.import-trigger{white-space:nowrap}.field-hint{display:block;color:#9aa6b5;font-size:9px;margin-top:5px}@media(max-width:720px){.heading-actions{flex-direction:column;align-items:stretch}.import-trigger{font-size:10px!important}}
+
+
+/* Peningkatan keterbacaan dan penanda progres tahapan PKWT */
+body{font-size:15px}
+.topbar h1{font-size:29px}
+.panel-heading h3{font-size:17px}
+.panel-heading p{font-size:12px}
+th{font-size:11px;padding:13px 10px}
+td{font-size:13px;padding:15px 10px}
+.person-cell b{font-size:14px}
+.status{font-size:11px;padding:7px 10px}
+.step-status{display:inline-flex;align-items:center;justify-content:center;min-width:94px;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.2px}
+.step-status.done{background:#dcf6e9;color:#16764f;border:1px solid #a8e5c6}
+.step-status.warning{background:#fff1d5;color:#9b650d;border:1px solid #f2d28d}
+.step-status.normal{background:#edf1f6;color:#68778b;border:1px solid #dce3ec}
+.toolbar input,.toolbar select{font-size:13px;padding:12px}
+.detail-modal{width:min(760px,100%)}
+.detail-modal .modal-head h2{font-size:24px}
+.detail-block{padding:18px;margin-bottom:14px}
+.detail-block h4{font-size:16px;margin-bottom:15px}
+.detail-block label{font-size:13px;font-weight:700;margin-bottom:14px}
+.detail-block input,.detail-block select,.detail-block textarea{font-size:14px;padding:12px}
+.detail-block textarea{min-height:90px}
+.progress-overview{background:#f7f9fd;border:1px solid #e3eaf4;border-radius:13px;padding:18px;margin-bottom:14px}
+.progress-title{font:800 13px Manrope;letter-spacing:.8px;color:#536782;margin-bottom:14px}
+.progress-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.progress-step{min-width:0;background:#fff;border:2px solid #e1e7ef;border-radius:11px;padding:13px 10px;text-align:center;color:#7b8797}
+.progress-step>span{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;margin:0 auto 8px;background:#edf1f6;font-size:14px;font-weight:800}
+.progress-step b{display:block;font:800 11px Manrope;letter-spacing:.2px}
+.progress-step small{display:block;font-size:11px;margin-top:6px}
+.progress-step.is-current{border-color:#e8bd61;background:#fffaf0;color:#98650f}
+.progress-step.is-current>span{background:#f5dfad;color:#84580b}
+.progress-step.is-done{border-color:#81d2aa;background:#f1fcf6;color:#16764f}
+.progress-step.is-done>span{background:#c9f0da;color:#16764f}
+.progress-hint{font-size:12px;color:#78869a;margin:13px 0 0}
+.workflow-block{border-left:5px solid #cbd5e2}.hr-block{border-left-color:#3268c4}
+.evaluation-block{border-left-color:#dfa83d}
+.coaching-block{border-left-color:#4e88d6}
+.ct-box{margin-top:10px;padding:10px 12px;border:1px dashed #8874d2;border-radius:10px;background:#f6f3ff;display:grid;gap:8px}.ct-box b{font-size:12px;color:#5b49a8}
+.signing-block{border-left-color:#8874d2}
+.workflow-block h4{font-size:17px!important}
+.detail-save{font-size:14px;padding:14px}
+@media(max-width:720px){.progress-steps{grid-template-columns:1fr}.progress-step{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;column-gap:8px}.progress-step>span{grid-row:1/3;margin:0}.progress-step b,.progress-step small{grid-column:2}.progress-step small{margin-top:2px}.detail-modal{padding:16px}.detail-modal .modal-head h2{font-size:20px}td{font-size:12px}}
+
+
+</style>
+<style>
+body{background:#f3f5f9}.main{max-width:1500px}.topbar{padding-bottom:16px;border-bottom:1px solid #e3e8f0;margin-bottom:20px}
+.alert-wrap{display:grid;gap:8px;margin-bottom:16px}.alert{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-size:13px;border:1px solid;border-left-width:5px}.alert button{margin-left:auto;border:0;background:#0000000f;border-radius:7px;padding:6px 11px;font:700 11px 'DM Sans';cursor:pointer;color:inherit;white-space:nowrap}
+.alert.red{background:#fff1f2;border-color:#f6c9ce;border-left-color:#d43d50;color:#7a1f2b}.alert.amber{background:#fff8e8;border-color:#f3dba9;border-left-color:#e29a1a;color:#6d4a0c}.alert.green{background:#effaf4;border-color:#bfe8d3;border-left-color:#23956b;color:#175c42}
+.stats-grid{grid-template-columns:repeat(5,1fr)}.stat-card{transition:.15s}.stat-card[onclick]{cursor:pointer}.stat-card[onclick]:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1b3a6414}.stat-card.active{outline:2px solid #3169c8}
+.t-red{border-top:3px solid #d43d50}.t-amber{border-top:3px solid #e29a1a}.t-violet{border-top:3px solid #7964c8}.t-dark{border-top:3px solid #7a1f2b}.t-blue{border-top:3px solid #3169c8}
+.pri-toolbar{margin:0 0 14px}.pri-toolbar input{flex:1;min-width:0}.pri-toolbar select{min-width:210px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.chip{border:1px solid #dfe5ee;background:#fff;color:#55667e;border-radius:20px;padding:7px 13px;font:600 12px 'DM Sans';cursor:pointer}.chip b{margin-left:6px;background:#eef2f8;border-radius:10px;padding:1px 7px;font-size:11px}.chip.on{background:#142b4a;border-color:#142b4a;color:#fff}.chip.on b{background:#ffffff26;color:#fff}
+.table-wrap{max-height:560px}thead th{position:sticky;top:0;background:#fff;z-index:1}tbody tr:hover td{background:#f8fafd}
+.cf{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#fff}
+tr.a-exp .cf{background:#7a1f2b}tr.a-late .cf{background:#d43d50}tr.a-soon .cf{background:#f07f1d}tr.a-done .cf{background:#23956b}tr.a-wait .cf{background:#8794a6}
+tr.a-late td:first-child{box-shadow:inset 4px 0 0 #d43d50}tr.a-exp td:first-child{box-shadow:inset 4px 0 0 #7a1f2b}tr.a-soon td:first-child{box-shadow:inset 4px 0 0 #f07f1d}tr.a-tetap td:first-child{box-shadow:inset 4px 0 0 #3268c4}tr.a-tetap .cf{background:#3268c4}tr.a-wait td:first-child{box-shadow:inset 4px 0 0 #9aa7b8}
+.person-cell small,td small.sub{display:block;color:#8e9bb0;font-size:11px;margin-top:3px}
+.status.late{background:#ffe8eb;color:#c92f45;animation:pulse 2s infinite}.status.soon{background:#fff0d8;color:#a8680b}.status.ok{background:#eaf1ff;color:#3268c4}.status.expired{background:#c92f45;color:#fff}@keyframes pulse{50%{box-shadow:0 0 0 4px #d43d5022}}
+.dots{display:inline-flex;gap:4px;margin-right:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#dfe5ee}.dots i.d{background:#23956b}.dots i.c{background:#e29a1a}
+.act{display:flex;gap:6px;align-items:center}.act-primary{border:0;background:#3169c8;color:#fff;border-radius:8px;padding:8px 12px;font:700 12px 'DM Sans';cursor:pointer;white-space:nowrap}.act-primary:hover{background:#2458ad}.act-primary.fin{background:#23956b}
+.icon-act{border:1px solid #e1e7ef;background:#fff;color:#5a6c85;border-radius:8px;width:32px;height:32px;cursor:pointer}.icon-act:hover{background:#f1f5fb}
+.side-col{display:grid;gap:16px;align-content:start}.up-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f2f6;font-size:13px;color:#26374b}.up-item small{display:block;color:#8e9bb0;font-size:11px}.up-item span{color:#a8680b;font-weight:700;font-size:12px}
+.win{font-size:12px;color:#647286;display:flex;gap:6px;align-items:center}.win select{padding:6px 8px;font-size:12px}
+@media(max-width:1250px){.stats-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.content-grid{grid-template-columns:1fr}.table-wrap{max-height:none}
+.stp{display:flex;align-items:center;gap:6px}.stp em{width:16px;height:2px;background:#dfe5ee;flex:none}
+.st{display:flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:20px;border:1px solid #e1e7ef;background:#f6f8fb;color:#8e9bb0;font-size:12px;white-space:nowrap}.st b{font-weight:700}
+.st span{width:20px;height:20px;border-radius:50%;background:#e3e8f0;display:grid;place-items:center;font-size:11px;font-weight:800}
+.st.d{background:#e6f7ef;border-color:#a8e5c6;color:#16764f}.st.d span{background:#23956b;color:#fff}
+.st.c{background:#fff1d5;border-color:#e8bd61;color:#8a5a08;box-shadow:0 0 0 3px #f5dfad66}.st.c span{background:#e29a1a;color:#fff}
+.st.n{background:#eaf1ff;border-color:#9dbbea;color:#2b58a5;box-shadow:0 0 0 3px #3169c822}.st.n span{background:#3169c8;color:#fff}
+.stp+small.sub b{color:#26374b}
+.app-shell{align-items:flex-start}.topbar{flex-wrap:wrap;gap:12px}
+.tabs{display:flex;gap:4px;background:#e6ebf4;border-radius:11px;padding:4px}.tabs .nav-item{width:auto;margin:0;padding:9px 20px;font-size:13px;color:#5a6c85;background:transparent}.tabs .nav-item:hover{background:#ffffff99;color:#142b4a}.tabs .nav-item.active{background:#fff;color:#142b4a;box-shadow:0 2px 8px #1b3a6416}
+tr.a-done td:first-child{box-shadow:inset 4px 0 0 #23956b}tr.a-done td{background:#fafdfb}.status.done{background:#e6f7ef;color:#16764f}
+.status.wait{background:#eceff3;color:#5d6a7c}.act-primary.ghost{background:#fff;color:#3169c8;border:1px solid #bcd0ee}.act-primary.ghost:hover{background:#eef4ff}
+.sidebar{width:176px;padding:22px 11px 16px;position:sticky;top:0;height:100vh;align-self:flex-start}.main{width:calc(100% - 176px);max-width:none;margin:0;padding:24px 26px 18px}
+.brand{gap:9px;padding:0 5px 30px}.brand-mark{width:34px;height:34px;border-radius:10px;font-size:13px}.brand b{font-size:12.5px;letter-spacing:1px}.brand small{font-size:9px}
+.nav-item{padding:11px 10px}.nav-item span{width:24px}.sidebar-bottom{gap:8px}.sidebar-bottom small{font-size:9.5px}
+table.fit{table-layout:fixed;white-space:normal}.fit th,.fit td{padding:12px 8px}.fit .stp{flex-wrap:wrap;gap:4px}.fit .stp em{width:5px}.fit .st{padding:4px 9px 4px 4px;font-size:11px}.fit .st span{width:18px;height:18px}.fit .act{flex-wrap:wrap}.fit .act-primary{padding:7px 10px;font-size:11.5px}
+#employeesView th,#employeesView td{padding:11px 7px}#employeesView .step-status{min-width:0;padding:6px 8px;font-size:10px}#employeesView .person-cell{white-space:normal}
+.chart-panel{margin-bottom:16px}.legend{display:flex;gap:14px;font-size:11px;color:#647286}.legend span{display:flex;align-items:center;gap:5px}.lg{width:10px;height:10px;border-radius:3px;display:inline-block}.lg.late,.bar.late{background:#d43d50}.lg.soon,.bar.soon{background:#e29a1a}.lg.far,.bar.far{background:#b9c8df}
+.tr{display:grid;grid-template-columns:170px 1fr 1fr 100px;align-items:center;padding:5px 0;border-bottom:1px solid #f0f2f6}.tr:last-child{border:0}.tn b{display:block;font-size:13px;color:#26374b}.tn small{font-size:10.5px;color:#8e9bb0}
+.tl{display:flex;justify-content:flex-end;align-items:center;height:24px;border-right:2px solid #c9d3e2}.tg{display:flex;align-items:center;height:24px}.bar{display:block;height:16px;min-width:3px}.tl .bar{border-radius:4px 0 0 4px}.tg .bar{border-radius:0 4px 4px 0}
+.tv{text-align:right;font-size:12px;font-weight:700}.tv.late{color:#c92f45}.tv.soon{color:#a8680b}.tv.far{color:#6c7f9c}
+.tr.axis{padding:0 0 6px;font-size:11px;color:#8e9bb0;font-weight:600}.tr.axis .tl{height:auto;padding-right:8px}.tr.axis .tg{height:auto;padding-left:8px}
+@media(max-width:900px){.sidebar{width:60px;padding:18px 8px}.main{width:calc(100% - 60px);padding:18px 12px}.brand>div:last-child,.sidebar-bottom>div:not(.avatar),.online{display:none}.nav-item{font-size:0;text-align:center;padding:12px 6px}.nav-item span{font-size:18px;width:auto}.tr{grid-template-columns:105px 1fr 1fr 78px}}
+.chart-panel{padding:16px 18px 12px}.chart-panel .panel-heading{margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.colh{font:700 12px 'DM Sans';margin-bottom:6px;display:flex;align-items:baseline;gap:8px}.colh small{font-weight:500;color:#8e9bb0;font-size:10.5px}.colh.late{color:#c92f45}.colh.soon{color:#a8680b}
+.cr{display:grid;grid-template-columns:150px minmax(0,220px) 64px;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dashed #eef1f6}.cr:last-child{border:0}.cn{font-size:12.5px;color:#26374b;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct{height:10px;background:#f1f4f9;border-radius:5px;overflow:hidden}.ct .bar{height:10px;border-radius:5px;min-width:3px}.cv{font-size:11.5px;font-weight:700}.cnone{font-size:12px;color:#23956b;padding:8px 0}
+@media(max-width:1000px){.two{grid-template-columns:1fr}}
+.kpi-inline{display:flex;gap:8px;flex:1;margin:0 8px 0 22px;flex-wrap:wrap}
+#stats .stat-card{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:7px 14px 7px 11px;min-height:0;border-radius:10px;border:1px solid #e6ebf3;border-left:4px solid #3169c8;box-shadow:none;background:#fff}
+#stats .stat-top{grid-column:2;grid-row:1;display:block;font-size:11px;color:#55667e;font-weight:700}#stats .stat-icon{display:none}
+#stats strong{grid-column:1;grid-row:1/3;font-size:24px;margin:0;line-height:1}#stats small{grid-column:2;grid-row:2;font-size:10px;color:#8e9bb0}
+#stats .t-red{border-left-color:#d43d50;background:#fff5f6}#stats .t-amber{border-left-color:#e29a1a}#stats .t-dark{border-left-color:#7a1f2b}#stats .stat-card.active{outline:2px solid #3169c855}
+@media(max-width:1500px){.today{display:none}}
+.kpi-inline{flex-wrap:nowrap;gap:6px}#stats .stat-card{display:flex;align-items:center;gap:8px;padding:6px 11px;white-space:nowrap}#stats .stat-top{font-size:11px}#stats strong{font-size:17px;line-height:1}#stats small{display:none}
+.topbar{flex-wrap:nowrap;gap:14px;margin-bottom:18px}.topbar h1{font-size:26px;white-space:nowrap}.today{display:none}.top-actions{flex:none;gap:8px}.top-actions .primary-btn,.top-actions .secondary-btn{padding:9px 13px;font-size:12px;white-space:nowrap}.icon-btn{width:34px;height:34px}.kpi-inline{flex:1;min-width:0;margin:0 4px 0 14px}
+@media(max-width:900px){.topbar{flex-wrap:wrap}}
+.detail-modal{width:min(640px,100%)}.detail-modal .modal-head{margin-bottom:12px}.detail-modal .modal-head h2{font-size:20px}
+.progress-hint{display:none}.progress-overview{padding:12px;margin-bottom:10px}.progress-title{margin-bottom:10px}.progress-step{padding:9px 8px}.progress-step small{margin-top:3px}
+.detail-block{padding:12px 14px;margin-bottom:10px}.detail-block h4{margin-bottom:10px}
+.detail-block:not(.workflow-block){display:flex;flex-wrap:wrap;gap:3px 18px}.detail-block:not(.workflow-block) h4{width:100%;margin:0 0 4px}.detail-block:not(.workflow-block) p{margin:0;font-size:12px}
+.workflow-block{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.workflow-block h4,.workflow-block label:has(textarea){grid-column:1/-1}.workflow-block textarea{min-height:84px}
+.wiz-foot{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}.wf-left,.wf-right{display:flex;gap:8px}.danger{color:#c05252}.wiz-foot .secondary-btn:disabled{opacity:.4;cursor:default}.progress-step.sel{box-shadow:0 0 0 3px #3169c833;border-color:#3169c8}
+.detail-modal{width:min(600px,100%);padding:18px 20px;max-height:96vh;overflow:auto}.detail-modal .modal-head{margin-bottom:10px}.detail-modal .modal-head h2{font-size:19px;margin-top:4px}.detail-modal .muted{margin:3px 0 0;font-size:11px}
+.detail-block:not(.workflow-block){display:none}
+.progress-overview{padding:8px;margin-bottom:10px}.progress-title{display:none}.progress-steps{gap:8px}
+.progress-step{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:7px 10px;border-width:1.5px}
+.progress-step>span{grid-row:1/3;width:26px;height:26px;margin:0;font-size:12px}.progress-step b{grid-column:2;font-size:10.5px}.progress-step small{grid-column:2;margin:0;font-size:10.5px}
+.workflow-block{padding:12px 14px 6px;margin-bottom:10px}.workflow-block h4{margin-bottom:8px}.workflow-block label{margin-bottom:8px;font-size:12px}.workflow-block textarea{min-height:64px;height:64px;resize:none}
+.warn{border-color:#e8bd61;background:#fff7e6;color:#8a5a08}
+.wiz-foot{position:sticky;bottom:-18px;background:#fff;padding:10px 0 0;border-top:1px solid #edf0f4;z-index:2}
+
+/* ---- layout rapat: header satu baris, kolom mepet, aksi sejajar ---- */
+.company-tag{margin:-6px 8px 16px;padding-top:11px;border-top:1px solid rgba(255,255,255,.28);color:#fff;font:700 13px Manrope;text-align:left}
+#dashboardView .pri-heading{display:flex;flex-direction:row;align-items:center;gap:14px;flex-wrap:nowrap;margin-bottom:12px}
+#dashboardView .pri-title{flex:none}
+#dashboardView .pri-toolbar{display:flex;flex-direction:row;gap:8px;flex:1;min-width:0;margin:0}
+#dashboardView .pri-toolbar select{flex:none;width:200px;min-width:0}
+#dashboardView .pri-toolbar input{flex:1;min-width:0}
+#dashboardView .pri-heading .heading-actions{flex:none;flex-direction:row;align-items:center;gap:6px}
+.fit th,.fit td{padding:10px 4px}
+.fit th:first-child,.fit td:first-child{padding-left:10px}
+.fit .act{flex-wrap:nowrap;gap:6px}
+.fit .act-primary{width:148px;text-align:center;padding:7px 4px;box-sizing:border-box}
+@media(max-width:1100px){#dashboardView .pri-heading{flex-wrap:wrap}#dashboardView .pri-toolbar{order:3;flex-basis:100%}}
+
+/* Tahap: satu baris */
+.fit .stp{flex-wrap:nowrap;gap:3px}.fit .stp em{width:6px}.fit .st{white-space:nowrap;flex:none}
+.fit .stp+small.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.fit{min-width:0}.fit th,.fit td{padding:10px 3px}.fit th:first-child,.fit td:first-child{padding-left:8px}.fit .act-primary{width:136px}
+
+.pri-title-row{display:flex;align-items:baseline;gap:12px;margin-bottom:5px}.pri-title-row h3{margin:0!important}.pri-title-row .text-btn{padding:0;white-space:nowrap}
+
+@media(max-width:1180px){.fit .st{padding:3px 6px 3px 3px;font-size:10px}.fit .st span{width:16px;height:16px;font-size:10px}.fit .stp{gap:2px}.fit .stp em{width:3px}.fit .act-primary{width:122px;font-size:10.5px}.fit .stp+small.sub{font-size:10px}}
+
+/* Data PKWT: semua kolom (mulai TGL. BERAKHIR dst.) muat tanpa scroll samping */
+#employeesView .table-wrap{overflow-x:hidden}
+#employeesView table{table-layout:fixed;white-space:normal;min-width:0;width:100%}
+#employeesView th,#employeesView td{padding:11px 4px;overflow-wrap:anywhere}
+#employeesView th:first-child,#employeesView td:first-child{padding-left:8px}
+#employeesView th:nth-child(1){width:9%}#employeesView th:nth-child(2){width:12%}
+#employeesView th:nth-child(3){width:9%}#employeesView th:nth-child(4){width:9%}
+#employeesView th:nth-child(5){width:12%}#employeesView th:nth-child(6){width:9%}
+#employeesView th:nth-child(7),#employeesView th:nth-child(8),#employeesView th:nth-child(9){width:8%}
+#employeesView th:nth-child(10){width:9%}#employeesView th:nth-child(11){width:7%}
+#employeesView td:nth-child(3),#employeesView td:nth-child(4){white-space:nowrap}
+#employeesView td[style*="min-width"]{min-width:0!important}
+/* Dashboard: beri jarak antara kolom REMINDER H-40 dan TAHAP */
+table.fit th:nth-child(4),table.fit td:nth-child(4){padding-left:22px}
+#employeesView .edit-cell{text-align:center;padding-right:10px}
+.edit-btn{border:1px solid #bcd0ee;background:#fff;color:#3169c8;border-radius:8px;padding:6px 10px;font:700 11px 'DM Sans';cursor:pointer;white-space:nowrap}
+.edit-btn:hover{background:#eef4ff;border-color:#8eb0e6}
+/* Visualisasi: jarak antar grafik lebih rapat */
+#vizView .two{gap:10px}
+#vizView .chart-panel{margin-bottom:10px}
+#vizView .cr{grid-template-columns:130px minmax(0,1fr) 58px;gap:8px}
+#vizView .col{min-width:0}
+#vizView .tr{grid-template-columns:170px 1fr 1fr 80px}
+/* Tombol Visual di Dashboard */
+.viz-btn{flex:none;border:1px solid #bcd0ee;background:#eef4ff;color:#2458ad;border-radius:10px;padding:6px 12px;font:700 11px 'DM Sans';cursor:pointer;white-space:nowrap}
+.viz-btn:hover{background:#3169c8;border-color:#3169c8;color:#fff}
+/* Label di dalam bar (grafik perbandingan), warna kontras dengan bar */
+#t10c .bar{display:flex;align-items:center;justify-content:center;height:18px;min-width:56px;box-sizing:border-box;padding:0 6px;font:700 10.5px 'DM Sans';white-space:nowrap;overflow:hidden}
+#t10c .bar.late{color:#fff}
+#t10c .bar.soon{color:#4a2e00;background:#f3b43f}
+#t10c .bar.far{color:#1f3556}
+/* Grafik perbandingan: bar & label lebih besar */
+#t10c .tr{padding:7px 0}
+#t10c .tl,#t10c .tg{height:34px}
+#t10c .bar{height:28px;min-width:84px;padding:0 10px;font:700 13.5px 'DM Sans';letter-spacing:.2px}
+#t10c .tl .bar{border-radius:6px 0 0 6px}#t10c .tg .bar{border-radius:0 6px 6px 0}
+#t10c .tn b{font-size:14px}#t10c .tn small{font-size:11.5px}
+#t10c .tv{font-size:14px}
+#t10c .tr.axis{font-size:12px}
+/* Status resign / tidak perpanjang */
+.status.left{background:#eceff3;color:#5d6a7c;display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700}
+tr.a-left td:first-child{box-shadow:inset 4px 0 0 #8a94a6}tr.a-left .cf{background:#6b7588}tr.a-left{opacity:.85}
+/* Dialog konfirmasi di dalam aplikasi */
+.confirm-backdrop{z-index:30}
+.confirm-modal{width:min(400px,100%);text-align:center;padding:26px 24px 20px}
+.confirm-icon{width:46px;height:46px;border-radius:50%;background:#ffeded;color:#d85b5b;display:grid;place-items:center;margin:0 auto 12px;font:800 22px Manrope}
+.confirm-modal h3{font:800 17px Manrope;margin:0 0 8px;color:#1d2b3d}
+.confirm-modal p{margin:0;color:#647286;font-size:12.5px;line-height:1.6}
+.confirm-modal .modal-actions{justify-content:center;margin-top:20px}
+.confirm-modal .secondary-btn,.confirm-modal .primary-btn{min-width:110px;padding:10px 16px;font-size:12px}
+.danger-btn{background:#d85b5b!important;box-shadow:none!important}.danger-btn:hover{background:#c24747!important}
+</style></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar"><div class="brand"><div class="brand-mark">HC</div><div><b>PEOPLE<span>DESK</span></b><small>Human Capital System</small></div></div><div class="company-tag" title="PT BMI"><span>PT BMI</span></div><div class="nav-label">WORKSPACE</div><button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button><button class="nav-item" data-view="viz"><span>◔</span> Visualisasi</button><button class="nav-item" data-view="employees"><span>♙</span> Data PKWT</button><div class="sidebar-bottom"><div class="avatar">HC</div><div><b>HC Administrator</b><small>Human Capital</small></div><span class="online"></span></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">HUMAN CAPITAL / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Dashboard</h1></div><div class="kpi-inline" id="stats"></div><div class="top-actions"><div class="today" id="today"></div><button class="icon-btn" title="Muat ulang" id="refreshBtn">↻</button><button class="secondary-btn import-trigger" id="importTop">⇧ Import Excel</button><button class="primary-btn" id="addTop">＋ Tambah Karyawan</button></div></header>
+<section id="dashboardView" class="view">
+<div class="content-grid">
+<div class="panel main-panel"><div class="panel-heading pri-heading"><div class="pri-title"><div class="pri-title-row"><h3>Prioritas Tindak Lanjut</h3><button class="text-btn" id="seeAll">Lihat semua →</button></div><p id="priSub"></p></div><div class="pri-toolbar"><input id="priSearch" placeholder="⌕  Cari NIP atau nama karyawan..." oninput="priQ=this.value;render()"><select id="priFilter" onchange="setF(this.value)"></select></div><div class="heading-actions"><button class="secondary-btn" onclick="exportExcel()">⇩ Ekspor Excel</button></div></div>
+<div class="table-wrap"><table class="fit"><thead><tr><th style="width:19%">KARYAWAN</th><th style="width:12%">PKWT BERAKHIR</th><th style="width:16%">REMINDER H-40</th><th style="width:31%">TAHAP</th><th style="width:22%">AKSI</th></tr></thead><tbody id="priorityRows"></tbody></table></div>
+<div class="empty" id="emptyPriority" hidden>Tidak ada karyawan pada kategori ini.</div></div>
+
+</div></section>
+<section id="employeesView" class="view" hidden><div class="panel"><div class="panel-heading employee-heading"><div><h3>Data Karyawan PKWT</h3><p>Kelola data kontrak dan progres setiap tahapan.</p></div><div class="heading-actions"><button class="secondary-btn" onclick="exportExcel()">⇩ Ekspor Excel</button><button class="secondary-btn import-trigger" id="importButton">⇧ Import Excel</button><button class="primary-btn" id="addButton">＋ Tambah Karyawan</button></div></div><div class="toolbar"><input id="searchInput" placeholder="⌕  Cari NIP atau nama karyawan..."><select id="filterStatus"><option value="all">Semua status</option><option value="soon">Mendekati H-40</option><option value="evaluation">Perlu evaluasi</option><option value="signing">Menunggu TTD</option><option value="done">Selesai</option><option value="permanent">Tetap</option><option value="resign">Resign</option><option value="noextend">Tidak perpanjang kontrak</option></select></div><div class="table-wrap"><table><thead><tr><th>NIP</th><th>NAMA KARYAWAN</th><th>TGL. EFEKTIF</th><th>TGL. BERAKHIR</th><th>REMINDER</th><th>STATUS KARYAWAN</th><th>EVALUASI</th><th>PEMBINAAN</th><th>TTD PKWT</th><th>CATATAN HR</th><th></th></tr></thead><tbody id="employeeRows"></tbody></table></div><div class="empty" id="emptyEmployees" hidden>Data belum tersedia.</div></div></section>
+<section id="vizView" class="view" hidden><div class="panel chart-panel"><div class="panel-heading"><div><h3>Top 5 Sudah Memasuki &amp; Mendekati H-40</h3><p>Sudah memasuki H-40 = perlu segera ditindaklanjuti HR • evaluasi belum selesai</p></div><div class="legend"><span><i class="lg soon"></i>≤ 1 minggu menjelang H-40</span><span><i class="lg far"></i>Belum masuk rentang</span></div></div><div class="two"><div class="col"><div class="colh late">● Sudah memasuki H-40 <small>segera tindak lanjut · hari sejak H-40</small></div><div id="t10a"></div></div><div class="col"><div class="colh soon">● Mendekati H-40 <small>hari menuju H-40</small></div><div id="t10b"></div></div></div></div><div class="panel chart-panel"><div class="panel-heading"><div><h3>Perbandingan Memasuki &amp; Mendekati H-40</h3><p>Kiri = sudah memasuki H-40 (hari sejak H-40) • Kanan = mendekati H-40 (hari menuju H-40)</p></div><div class="legend"><span><i class="lg late"></i>Sudah memasuki H-40</span><span><i class="lg soon"></i>≤ 1 minggu menjelang H-40</span><span><i class="lg far"></i>Belum masuk rentang</span></div></div><div id="t10c"></div></div></section>
+<footer>HC PKWT MANAGEMENT SYSTEM <span>•</span> CLOUDFLARE PAGES + D1</footer></main></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal"><div class="modal-head"><div><div class="eyebrow">EMPLOYEE MANAGEMENT</div><h2 id="modalTitle">Tambah Karyawan</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="employeeForm"><input type="hidden" id="employeeId"><div class="form-grid"><label>NIP <b>*</b><input id="nip" required placeholder="Contoh: 2024001"></label><label>Nama Karyawan <b>*</b><input id="employeeName" required placeholder="Nama lengkap"></label><label>Tanggal Efektif<input id="effectiveDate" type="date"></label>
+<label>Tanggal Berakhir PKWT<input id="endDate" type="date"></label>
+<label>Tanggal Reminder (otomatis)<input id="reminderDate" type="date" readonly><small class="field-hint">Dihitung otomatis 40 hari sebelum tanggal berakhir PKWT.</small></label>
+<label>Status Karyawan<select id="employmentStatus"><option value="PKWT">PKWT</option><option value="TETAP">TETAP</option><option value="RESIGN">RESIGN</option><option value="TIDAK PERPANJANG">TIDAK PERPANJANG KONTRAK</option><option value="BELUM DIKETAHUI">Belum diketahui</option></select></label><label class="full">Catatan<input id="notes" placeholder="Catatan tambahan (opsional)"></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Batal</button><button type="submit" class="primary-btn">Simpan Data</button></div></form></div></div>
+<div class="modal-backdrop" id="detailBackdrop" hidden><div class="modal detail-modal"><div class="modal-head"><div><div class="eyebrow">EMPLOYEE PROGRESS</div><h2 id="detailTitle">Detail Karyawan</h2><p id="detailSub" class="muted"></p></div><button class="close-btn" id="closeDetail">×</button></div><div id="detailContent"></div></div></div>
+<div class="modal-backdrop confirm-backdrop" id="confirmBackdrop" hidden><div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="confirm-icon">!</div><h3 id="confirmTitle"></h3><p id="confirmMsg"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="confirmNo">Batal</button><button type="button" class="primary-btn danger-btn" id="confirmYes">Ya</button></div></div></div>
+<input id="excelFile" type="file" accept=".xlsx" hidden><div class="toast" id="toast"></div><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script>const $ = (id) => document.getElementById(id);
+let employees = [];
+
+const remDate=s=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-40);return d.toISOString().slice(0,10)};
+const localIso=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const BLANK={effective_date:null,end_date:null,employment_status:'PKWT',evaluation_status:'Belum dimulai',evaluation_date:null,evaluation_result:'',coaching_status:'Belum dimulai',coaching_date:null,coaching_notes:'',signing_status:'Belum dimulai',signing_date:null,notes:'',nip_needs_verification:false};
+const api=async(path='',o={})=>{
+ const method=(o.method||'GET').toUpperCase();
+ const url='/api/employees'+(path?'/'+encodeURIComponent(path):'');
+ const response=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:o.body||undefined});
+ let result={};try{result=await response.json()}catch(e){}
+ if(!response.ok)throw new Error(result.error||`Permintaan gagal (${response.status})`);
+ return result;
+};
+const isoAdd=(s,d,y=0)=>{const x=new Date(`${String(s).slice(0,10)}T00:00:00Z`);if(y)x.setUTCFullYear(x.getUTCFullYear()+y);x.setUTCDate(x.getUTCDate()+d);return x.toISOString().slice(0,10)};
+const nextContract=e=>{const eff=isoAdd(e.end_date||localIso(),1);return{eff,end:isoAdd(eff,-1,1)}};
+const renewPatch=(e,eff,end,signed)=>({effective_date:eff,end_date:end,renewed_at:localIso(),evaluation_status:'Belum dimulai',evaluation_date:null,evaluation_result:'',coaching_status:'Belum dimulai',coaching_date:null,coaching_notes:'',signing_status:'Belum dimulai',signing_date:null,signing_notes:'',contract_history:[...(e.contract_history||[]),{effective_date:e.effective_date,end_date:e.end_date,signed_date:signed||localIso()}]});
+window.ctSync=()=>{const a=$('ctEff').value;if(a)$('ctEnd').value=isoAdd(a,-1,1)};
+const dateOnly = (s) => s ? new Date(`${String(s).slice(0,10)}T00:00:00`) : null;
+const dayDiff = (s) => {const d=dateOnly(s); return d ? Math.ceil((d-new Date(new Date().toDateString()))/86400000) : null};
+const fmt = (s) => {const d=dateOnly(s); return d ? d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}) : '—'};
+const reminderFromEnd = (s) => { if(!s) return ''; const d=new Date(`${String(s).slice(0,10)}T00:00:00Z`); d.setUTCDate(d.getUTCDate()-40); return d.toISOString().slice(0,10); };
+const escapeHtml = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function activePkwt(e){return (e.employment_status||'PKWT')==='PKWT' && !!e.end_date}
+function complete(e){return e.evaluation_status==='Selesai'&&e.coaching_status==='Selesai'&&e.signing_status==='Selesai'}
+function phase(e){if(!activePkwt(e))return e.employment_status||'Data belum lengkap';if(e.signing_status==='Selesai')return 'Selesai';if(e.evaluation_status!=='Selesai')return 'Form Evaluasi';if(e.coaching_status!=='Selesai')return 'Pembinaan';return 'TTD PKWT'}
+function reminderDiff(e){return dayDiff(reminderFromEnd(e.end_date))}
+function urgency(e){if(!activePkwt(e))return {label:e.employment_status==='TETAP'?'Karyawan Tetap':isLeft(e)?statusLabel(e):'Data belum lengkap',cls:'normal'};const n=dayDiff(e.end_date);if(n<0)return {label:`Lewat ${Math.abs(n)} hari`,cls:'expired'};if(n<=7)return {label:`${n} hari lagi`,cls:'urgent'};if(n<=40)return {label:`${n} hari lagi`,cls:'warning'};return {label:`${n} hari lagi`,cls:'normal'}}
+async function load(){try{
+ let cloud=await api();
+ employees=cloud;render();
+ }catch(e){toast('Gagal memuat data: '+e.message)}}
+let dashFilter='all',priQ='';const WIN=7;
+const STG=[['evaluation_status','evaluation_date','Evaluasi'],['coaching_status','coaching_date','Pembinaan'],['signing_status','signing_date','TTD']];
+const nextStage=e=>STG.find(s=>e[s[0]]!=='Selesai');
+const rd=e=>dayDiff(reminderFromEnd(e.end_date));
+const isTetap=e=>(e.employment_status||'').toUpperCase()==='TETAP';
+const LEFT={'RESIGN':'Resign','TIDAK PERPANJANG':'Tidak Perpanjang Kontrak'};
+const isLeft=e=>!!LEFT[(e.employment_status||'').toUpperCase()];
+const statusLabel=e=>LEFT[(e.employment_status||'').toUpperCase()]||e.employment_status||'BELUM DIKETAHUI';
+function h40(e){if(isTetap(e))return{k:'tetap',label:'Karyawan Tetap',cls:'ok',rank:6};if(isLeft(e))return{k:'left',label:statusLabel(e),cls:'left',rank:7};if(!activePkwt(e))return null;const n=dayDiff(e.end_date),r=rd(e);if(complete(e))return{k:'done',label:'Selesai',cls:'done',rank:5};
+ if(n<0)return{k:'expired',label:`Berakhir ${-n} hari lalu`,cls:'expired',rank:0};
+  if(e.evaluation_status==='Selesai')return{k:'progress',label:'Dalam proses',cls:'ok',rank:2};
+ if(r>WIN)return{k:'wait',label:'Belum H-40',cls:'wait',rank:4};
+ if(r<0)return{k:'late',label:`Memasuki H-40 · ${-r} hari`,cls:'late',rank:1};
+ if(r===0)return{k:'today',label:'H-40 hari ini',cls:'late',rank:1};
+ return{k:'soon',label:`H-40 ${r} hari lagi`,cls:'soon',rank:3}}
+const CFL={exp:'Lewat 40 hari',late:'Masuk H-40',soon:'Mendekati H-40',done:'Semua tahap selesai',wait:'Belum H-40',tetap:'Karyawan Tetap',left:'Resign / Tidak Perpanjang'};
+const accent=e=>isTetap(e)?'tetap':isLeft(e)?'left':complete(e)?'done':dayDiff(e.end_date)<0?'exp':rd(e)<=0?'late':(h40(e)||{}).k==='soon'?'soon':'wait';
+const h40badge=e=>{const h=h40(e);return h&&h.k!=='wait'&&h.k!=='tetap'&&h.k!=='left'?`<br><span class="status ${h.cls}">${h.label}</span>`:''};
+const GR={all:()=>true,done:x=>x.h.k==='done',h40:x=>x.h.k==='late'||x.h.k==='today'||(x.h.k==='progress'&&rd(x.e)<=0),soon:x=>x.h.k==='soon',progress:x=>x.h.k==='progress',expired:x=>x.h.k==='expired',wait:x=>x.h.k==='wait',tetap:x=>x.h.k==='tetap',left:x=>x.h.k==='left'};
+const items=()=>employees.map(e=>({e,h:h40(e)})).filter(x=>x.h).sort((a,b)=>a.h.rank-b.h.rank||rd(a.e)-rd(b.e));
+const names=l=>l.slice(0,3).map(x=>`${escapeHtml(x.e.employee_name)} (${fmt(reminderFromEnd(x.e.end_date))})`).join(', ')+(l.length>3?` +${l.length-3} lainnya`:'');
+window.setF=f=>{dashFilter=f;render()};
+window.goTTD=()=>{showView('employees');$('filterStatus').value='signing';filterEmployees()};
+const dots=e=>STG.map(s=>`<i class="${e[s[0]]==='Selesai'?'d':e[s[0]]==='Dalam proses'?'c':''}"></i>`).join('');
+const actLabel=e=>{const s=nextStage(e);if(!s)return null;const run=e[s[0]]==='Dalam proses';return{t:run?`✓ ${s[2]} Selesai`:`▶ Mulai ${s[2]}`,run}};
+window.advance=async id=>{const e=employees.find(x=>x.id===id),s=nextStage(e);if(!s)return;const run=e[s[0]]==='Dalam proses',p={[s[0]]:run?'Selesai':'Dalam proses'};if(run)p[s[1]]=localIso();const nm=e.employee_name;let msg=`${nm}: ${s[2]} ${run?'selesai':'dimulai'}.`;if(run&&s[0]==='signing_status'&&e.end_date){const c=nextContract(e);Object.assign(p,renewPatch(e,c.eff,c.end,p[s[1]]));msg=`${nm}: TTD selesai. Kontrak baru ${fmt(c.eff)} – ${fmt(c.end)}.`}await api(String(id),{method:'PATCH',body:JSON.stringify(p)});await load();toast(msg)};
+window.reopen=async id=>{await api(String(id),{method:'PATCH',body:JSON.stringify({signing_status:'Dalam proses',signing_date:null})});await load();toast('Status dibuka kembali (TTD dalam proses).')};
+if($('exportCsv'))$('exportCsv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=items().filter(GR[dashFilter]).map(x=>[x.e.nip,x.e.employee_name,x.e.end_date,reminderFromEnd(x.e.end_date),x.h.label,nextStage(x.e)?nextStage(x.e)[2]:'Selesai'].map(q).join(','));
+ const csv='\ufeff'+['NIP,Nama,Tgl Berakhir,Tgl H-40,Status H-40,Tahap'].concat(rows).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='prioritas-pkwt-h40.csv';a.click()};
+
+/* ===== Ekspor Excel (format tabel_mask.xlsx) ===== */
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const tglID=s=>{const d=dateOnly(s);return d?`${String(d.getDate()).padStart(2,'0')} ${BLN[d.getMonth()]} ${d.getFullYear()}`:''};
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>24&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),db=enc.encode(txt),crc=crc32(db);
+  const lh=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+  parts.push(lh,nb,db);
+  cd.push(Uint8Array.from([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=lh.length+nb.length+db.length});
+ const cdSize=cd.reduce((a,b)=>a+b.length,0);
+ return new Blob([...parts,...cd,Uint8Array.from([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function exportExcel(){
+ const H=['No','NIP','Nama ','Tanggal efektif ','Tanggal berakhir PKWT ','REMINDER NOTIFICATION '];
+ const cell=(ref,v,st)=>v===''||v==null?`<c r="${ref}" s="${st}"/>`:typeof v==='number'?`<c r="${ref}" s="${st}"><v>${v}</v></c>`:`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+ const col='ABCDEF';let rows=`<row r="1" ht="28" customHeight="1">${H.map((h,i)=>cell(col[i]+'1',h,1)).join('')}</row>`;
+ employees.forEach((e,i)=>{const r=i+2,es=(e.employment_status||'').toUpperCase();let d1='',d2='',d3='',st=4;
+  if(es==='TETAP'||es==='RESIGN'||es==='TIDAK PERPANJANG'){d1=d2=d3=es==='TIDAK PERPANJANG'?'TIDAK PERPANJANG KONTRAK':es;st=es==='TETAP'?4:5}
+  else if(e.end_date){d1=tglID(e.effective_date);d2=tglID(e.end_date);d3=tglID(reminderFromEnd(e.end_date))}
+  rows+=`<row r="${r}">${cell('A'+r,i+1,2)}${cell('B'+r,e.nip,3)}${cell('C'+r,e.employee_name,3)}${cell('D'+r,d1,st)}${cell('E'+r,d2,st)}${cell('F'+r,d3,st)}</row>`});
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const styles=`${X}<styleSheet xmlns="${NS}"><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF000000"/><name val="Cambria"/></font><font><sz val="11"/><color rgb="FF434343"/><name val="Cambria"/></font><font><sz val="11"/><color rgb="FF000000"/><name val="Cambria"/></font><font><sz val="11"/><color rgb="FFFF0000"/><name val="Cambria"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8CBAD"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf><xf numFmtId="49" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const sheet=`${X}<worksheet xmlns="${NS}"><dimension ref="A1:F${employees.length+1}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="6.2" customWidth="1"/><col min="2" max="2" width="31" customWidth="1"/><col min="3" max="3" width="30.5" customWidth="1"/><col min="4" max="4" width="20.2" customWidth="1"/><col min="5" max="5" width="22.1" customWidth="1"/><col min="6" max="6" width="28" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+ const blob=zipStore([['[Content_Types].xml',`${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+  ['_rels/.rels',`${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${X}<workbook xmlns="${NS}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tabel-pkwt-'+localIso()+'.xlsx';a.click();toast('Excel diekspor: '+employees.length+' karyawan.')}
+window.exportExcel=exportExcel;
+let wizStep=0,wizCur=0;
+function wizShow(){const bl=document.querySelectorAll('#detailContent .workflow-block');bl.forEach((b,i)=>b.hidden=i!==wizStep);
+ document.querySelectorAll('#detailContent .progress-step').forEach((el,i)=>{el.style.cursor='pointer';el.classList.toggle('sel',i===wizStep);el.onclick=()=>{wizStep=i;wizShow()}});
+ const last=wizStep===bl.length-1,back=wizStep<wizCur;$('wizPrev').disabled=wizStep===0;$('wizNext').hidden=last;$('wizSave').className='primary-btn';$('wizSave').textContent='Simpan'}
+window.wizGo=d=>{wizStep=Math.min(2,Math.max(0,wizStep+d));wizShow()};
+function top10(){
+ const act=employees.filter(e=>activePkwt(e)&&!complete(e)&&e.evaluation_status!=='Selesai'&&dayDiff(e.end_date)>=0);
+ const late=act.filter(e=>rd(e)<=0).sort((a,b)=>rd(a)-rd(b)),up=act.filter(e=>rd(e)>0).sort((a,b)=>rd(a)-rd(b));
+ let a=late.slice(0,3),b=up.slice(0,2);if(a.length<3)b=up.slice(0,5-a.length);else if(b.length<2)a=late.slice(0,5-b.length);
+ const row=(e,v,cls,w)=>`<div class="cr" title="H-40: ${fmt(reminderFromEnd(e.end_date))}"><div class="cn">${escapeHtml(e.employee_name)}</div><div class="ct"><i class="bar ${cls}" style="width:${w}%"></i></div><div class="cv ${cls}">${v}</div></div>`;
+ const ma=Math.max(30,...a.map(e=>-rd(e))),mb=Math.max(30,...b.map(e=>rd(e)));
+ $('t10a').innerHTML=a.map(e=>{const r=rd(e);return row(e,r===0?'hari ini':`${-r} hari`,'late',Math.max(-r/ma*100,4))}).join('')||'<div class="cnone">✓ Tidak ada yang perlu ditindaklanjuti</div>';
+ $('t10b').innerHTML=b.map(e=>{const r=rd(e);return row(e,`${r} hari`,r<=WIN?'soon':'far',Math.max(r/mb*100,4))}).join('')||'<div class="cnone">Tidak ada data</div>';
+ const dr=(e,side)=>{const r=rd(e),late=side==='l',v=late?(r===0?'hari ini':`${-r} hari`):`${r} hari`,cls=late?'late':(r<=WIN?'soon':'far'),w=Math.max((late?-r/ma:r/mb)*100,4),bar=`<i class="bar ${cls}" style="width:${w}%"><span>${v}</span></i>`;return `<div class="tr" title="H-40: ${fmt(reminderFromEnd(e.end_date))}"><div class="tn"><b>${escapeHtml(e.employee_name)}</b><small>H-40: ${fmt(reminderFromEnd(e.end_date))}</small></div><div class="tl">${late?bar:''}</div><div class="tg">${late?'':bar}</div><div class="tv ${cls}">${v}</div></div>`};
+ $('t10c').innerHTML=(a.length||b.length)?'<div class="tr axis"><div></div><div class="tl">◀ Sudah memasuki H-40</div><div class="tg">Mendekati H-40 ▶</div><div></div></div>'+a.map(e=>dr(e,'l')).join('')+b.map(e=>dr(e,'r')).join(''):'<div class="cnone">Tidak ada data</div>'}
+const stepper=e=>{const cur=nextStage(e);return '<div class="stp">'+STG.map((s,i)=>{const st=e[s[0]],cls=st==='Selesai'?'d':cur===s?(st==='Dalam proses'?'c':'n'):'';return `<div class="st ${cls}"><span>${st==='Selesai'?'✓':i+1}</span><b>${s[2]}</b></div>`}).join('<em></em>')+'</div>'+(cur?`<small class="sub">Sekarang: <b>${cur[2]}</b> · ${e[cur[0]]}</small>`:'<small class="sub">Semua tahap selesai</small>')};
+function render(){
+ const pkwt=employees.filter(activePkwt),all=items(),c=k=>all.filter(GR[k]).length,late=c('h40'),soon=c('soon'),exp=c('expired');
+ const card=(l,n,s,ic,cls,f,go)=>`<div class="stat-card t-${cls}${dashFilter===f?' active':''}" title="${s}" ${f?`onclick="setF('${f}')"`:go?`onclick="${go}"`:''}><div class="stat-top"><span>${l}</span><i class="stat-icon ${cls==='dark'?'red':cls}">${ic}</i></div><strong>${n}</strong><small>${s}</small></div>`;
+ $('stats').innerHTML=card('Total PKWT Aktif',pkwt.length,'Data karyawan terdaftar','♙','blue')+card('Sudah Memasuki H-40',late,'Segera ditindaklanjuti HR','!','red','h40')+card('PKWT Berakhir',exp,'Perlu perhatian segera','✕','dark','expired')+'<button class="viz-btn" title="Buka Visualisasi" onclick="showView(\'viz\')"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" style="vertical-align:-2px;margin-right:5px"><rect x="1" y="8" width="3.5" height="7" rx="1"/><rect x="6.2" y="3" width="3.5" height="12" rx="1"/><rect x="11.5" y="6" width="3.5" height="9" rx="1"/></svg>Visual</button>';
+ const al=(cls,t,f)=>`<div class="alert ${cls}"><div>${t}</div><button onclick="setF('${f}')">Lihat</button></div>`;
+ const hl=all.filter(GR.h40),sl=all.filter(GR.soon),el=all.filter(GR.expired);
+ document.title=(late+exp?`(${late+exp}) `:'')+'HC PKWT Management';
+ $('priFilter').innerHTML=[['all','Semua'],['h40','Sudah memasuki H-40'],['soon','Mendekati H-40'],['progress','Dalam Proses'],['expired','Berakhir'],['wait','Belum H-40'],['done','Selesai'],['tetap','Karyawan Tetap'],['left','Resign / Tidak Perpanjang']].map(x=>`<option value="${x[0]}"${dashFilter===x[0]?' selected':''}>${x[1]} (${c(x[0])})</option>`).join('');
+ const q=(priQ||'').trim().toLowerCase();const list=all.filter(GR[dashFilter]).filter(x=>!q||(x.e.employee_name||'').toLowerCase().includes(q)||String(x.e.nip||'').toLowerCase().includes(q));$('priSub').textContent=`${list.length} karyawan • H-40 = 40 hari sebelum PKWT berakhir`;
+ $('priorityRows').innerHTML=list.map(({e,h})=>{const s=nextStage(e),a=actLabel(e),n=dayDiff(e.end_date);return `<tr class="a-${accent(e)}"><td class="person-cell"><b>${escapeHtml(e.employee_name)}</b><small>${e.nip_needs_verification?'⚠ ':''}${escapeHtml(e.nip)}</small><span class="cf">${isLeft(e)?statusLabel(e):CFL[accent(e)]}</span></td><td>${h.k==='left'?`${e.end_date?fmt(e.end_date):'—'}<small class="sub">${statusLabel(e)}</small>`:h.k==='tetap'?'—<small class="sub">Tanpa masa kontrak</small>':`${fmt(e.end_date)}<small class="sub">${h.k==='done'?'Proses selesai':n<0?`lewat ${-n} hari`:`${n} hari lagi`}</small>`}</td><td>${h.k==='tetap'||h.k==='left'?'—':fmt(reminderFromEnd(e.end_date))}<br><span class="status ${h.cls}">${h.label}</span></td><td>${h.k==='left'?'<small class="sub">Tidak ada proses lanjutan (PKWT dihentikan)</small>':h.k==='tetap'?(e.hr_note?`<b style="font-size:12px">Catatan HR</b> <small class="sub" style="display:inline">per ${fmt(e.hr_note_date)}</small><small class="sub" style="display:block">${escapeHtml(e.hr_note.length>90?e.hr_note.slice(0,90)+'…':e.hr_note)}</small>`:'<small class="sub">Belum ada catatan HR</small>'):stepper(e)}</td><td><div class="act">${h.k==='tetap'||h.k==='left'?'':a?`<button class="act-primary${a.run?' fin':''}" onclick="advance(${e.id})">${a.t}</button>`:`<button class="act-primary ghost" onclick="reopen(${e.id})">↩ Buka kembali</button>`}<button class="icon-act" title="Detail" onclick="openDetail(${e.id})">⋯</button></div></td></tr>`}).join('');
+ $('emptyPriority').hidden=list.length>0;top10();
+ filterEmployees()}
+function filterEmployees(){
+ const q=$('searchInput').value.toLowerCase(),f=$('filterStatus').value;
+ let list=employees.filter(e=>(String(e.employee_name||'').toLowerCase().includes(q)||String(e.nip||'').toLowerCase().includes(q)));
+ if(f==='evaluation')list=list.filter(e=>activePkwt(e)&&e.reminder_date&&reminderDiff(e)<=0&&e.evaluation_status!=='Selesai');
+ if(f==='signing')list=list.filter(e=>activePkwt(e)&&e.signing_status!=='Selesai');
+ if(f==='soon')list=list.filter(e=>h40(e)&&h40(e).k==='soon');if(f==='done')list=list.filter(complete);
+ if(f==='permanent')list=list.filter(e=>e.employment_status==='TETAP');
+ if(f==='resign')list=list.filter(e=>e.employment_status==='RESIGN');
+ if(f==='noextend')list=list.filter(e=>e.employment_status==='TIDAK PERPANJANG');
+ $('employeeRows').innerHTML=list.map(e=>`<tr><td>${e.nip_needs_verification?'⚠ ':''}${escapeHtml(e.nip)}</td><td class="person-cell"><b>${escapeHtml(e.employee_name)}</b></td><td>${fmt(e.effective_date)}</td><td>${fmt(e.end_date)}</td><td>${isLeft(e)?'—':fmt(reminderFromEnd(e.end_date))}${h40badge(e)}</td><td>${isLeft(e)?`<span class="status left">${statusLabel(e)}</span>`:escapeHtml(e.employment_status||'BELUM DIKETAHUI')}</td><td>${isLeft(e)?'—':miniStatus(e.evaluation_status)}</td><td>${isLeft(e)?'—':miniStatus(e.coaching_status)}</td><td>${isLeft(e)?'—':miniStatus(e.signing_status)}</td><td style="min-width:160px;white-space:normal">${e.hr_note?`<b style="font-size:12px">per ${fmt(e.hr_note_date)}</b><small class="sub" style="display:block">${escapeHtml(e.hr_note.length>70?e.hr_note.slice(0,70)+'…':e.hr_note)}</small>`:'—'}</td><td class="edit-cell"><button class="edit-btn" title="Edit data karyawan" onclick="openDetail(${e.id})">✎ Edit</button></td></tr>`).join('');
+ $('emptyEmployees').hidden=list.length>0;
+}
+function miniStatus(s){let cls=s==='Selesai'?'done':s==='Dalam proses'?'warning':'normal';let label=s==='Selesai'?'✓ SELESAI':s==='Dalam proses'?'◷ PROSES':'○ BELUM';return `<span class="step-status ${cls}">${label}</span>`}
+function askConfirm(title,msg,ok='Ya'){return new Promise(res=>{const b=$('confirmBackdrop'),y=$('confirmYes'),n=$('confirmNo');$('confirmTitle').textContent=title;$('confirmMsg').textContent=msg;y.textContent=ok;b.hidden=false;n.focus();
+ const kd=ev=>{if(ev.key==='Escape')done(false)},done=v=>{b.hidden=true;y.onclick=n.onclick=b.onclick=null;document.removeEventListener('keydown',kd);res(v)};
+ document.addEventListener('keydown',kd);y.onclick=()=>done(true);n.onclick=()=>done(false);b.onclick=ev=>{if(ev.target===b)done(false)}})}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function showView(v){const T={dashboard:['Dashboard','OVERVIEW'],employees:['Data PKWT','EMPLOYEE DATA'],viz:['Visualisasi','ANALYTICS']};['dashboard','employees','viz'].forEach(k=>$(k+'View').hidden=k!==v);$('stats').hidden=v!=='dashboard';$('pageTitle').textContent=T[v][0];$('crumb').textContent=T[v][1];document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
+function openForm(e){$('employeeForm').reset();$('employeeId').value=e?.id||'';$('modalTitle').textContent=e?'Edit Data Karyawan':'Tambah Karyawan';if(e){$('nip').value=e.nip;$('employeeName').value=e.employee_name;$('effectiveDate').value=e.effective_date||'';$('endDate').value=e.end_date||'';$('reminderDate').value=reminderFromEnd(e.end_date)||'';$('employmentStatus').value=e.employment_status||'PKWT';$('notes').value=e.notes||''}$('modalBackdrop').hidden=false}
+function closeForm(){$('modalBackdrop').hidden=true}
+window.saveTetapNote=async id=>{const e=employees.find(x=>x.id===id),t=$('hrNote').value.trim(),d=$('hrDate').value||localIso();try{const p={hr_note:t,hr_note_date:t?d:null};if(t&&(t!==e.hr_note||d!==e.hr_note_date))p.hr_notes=[...(e.hr_notes||[]),{date:d,text:t}];await api(String(id),{method:'PATCH',body:JSON.stringify(p)});$('detailBackdrop').hidden=true;await load();toast(`Catatan HR ${e.employee_name} disimpan (per ${fmt(d)}).`)}catch(x){toast(x.message)}};
+window.openDetail=(id)=>{const e=employees.find(x=>x.id===id);if(!e)return;
+ if(isLeft(e)){$('detailTitle').textContent=e.employee_name;$('detailSub').textContent=`NIP ${e.nip} • ${statusLabel(e)}`;
+  $('detailContent').innerHTML=`<div class="detail-block"><h4>Status Karyawan</h4><p>Status: <span class="status left">${escapeHtml(statusLabel(e))}</span></p><p>Tanggal efektif: <b>${fmt(e.effective_date)}</b></p><p>Tanggal berakhir: <b>${fmt(e.end_date)}</b></p><p class="muted">Karyawan ini tidak lagi masuk perhitungan reminder H-40 dan tahapan PKWT. Ubah lewat Edit Data Utama bila statusnya berubah.</p>${e.notes?`<p>Catatan: <b>${escapeHtml(e.notes)}</b></p>`:''}</div><div class="wiz-foot"><div class="wf-left"><button class="secondary-btn danger" onclick="deleteEmployee(${e.id})">Hapus</button><button class="secondary-btn" onclick="editEmployee(${e.id})">Edit Data Utama</button></div><div class="wf-right"></div></div>`;
+  $('detailBackdrop').hidden=false;return}
+ if(isTetap(e)){$('detailTitle').textContent=e.employee_name;$('detailSub').textContent=`NIP ${e.nip} • Karyawan Tetap`;
+  const hist=[...(e.hr_notes||[])].reverse().slice(0,8).map(n=>`<div style="padding:8px 10px;border-radius:8px;background:#f3f6fb;margin-top:6px"><small class="sub" style="display:block"><b>Per ${fmt(n.date)}</b></small>${escapeHtml(n.text)}</div>`).join('');
+  $('detailContent').innerHTML=`<div class="detail-block workflow-block hr-block"><h4>Catatan HR</h4><label>Per tanggal<input id="hrDate" type="date" value="${e.hr_note_date||localIso()}"></label><label>Catatan<textarea id="hrNote" rows="4" placeholder="Tulis catatan HR untuk karyawan tetap ini...">${escapeHtml(e.hr_note||'')}</textarea></label>${hist?`<div style="margin-top:12px;grid-column:1/-1"><b style="font-size:12px;color:#51607a">RIWAYAT CATATAN</b>${hist}</div>`:''}</div><div class="wiz-foot"><div class="wf-left"><button class="secondary-btn danger" onclick="deleteEmployee(${e.id})">Hapus</button><button class="secondary-btn" onclick="editEmployee(${e.id})">Edit Data Utama</button></div><div class="wf-right"><button class="secondary-btn" id="wizSave" onclick="saveTetapNote(${e.id})">Simpan Catatan</button></div></div>`;
+  $('detailBackdrop').hidden=false;return}$('detailTitle').textContent=e.employee_name;$('detailSub').textContent=`NIP ${e.nip} • Reminder H-40 ${fmt(reminderFromEnd(e.end_date))} • PKWT berakhir ${fmt(e.end_date)}`;
+$('detailContent').innerHTML=`<div class="progress-overview"><div class="progress-title">PROGRES TAHAPAN PKWT</div><div class="progress-steps"><div class="progress-step ${e.evaluation_status==='Selesai'?'is-done':e.evaluation_status==='Dalam proses'?'is-current':''}"><span>1</span><b>FORM EVALUASI</b><small>${escapeHtml(e.evaluation_status||'Belum dimulai')}</small></div><div class="progress-step ${e.coaching_status==='Selesai'?'is-done':e.coaching_status==='Dalam proses'?'is-current':''}"><span>2</span><b>PEMBINAAN</b><small>${escapeHtml(e.coaching_status||'Belum dimulai')}</small></div><div class="progress-step ${e.signing_status==='Selesai'?'is-done':e.signing_status==='Dalam proses'?'is-current':''}"><span>3</span><b>TTD PKWT</b><small>${escapeHtml(e.signing_status||'Belum dimulai')}</small></div></div><p class="progress-hint">Ubah status pada masing-masing tahapan di bawah, lalu klik Simpan Perubahan.</p></div><div class="detail-block"><h4>Informasi Kontrak</h4><p>Tanggal efektif: <b>${fmt(e.effective_date)}</b></p><p>Tanggal berakhir: <b>${fmt(e.end_date)}</b></p><p>Reminder otomatis (H-40): <b>${fmt(reminderFromEnd(e.end_date))}</b></p><p>Status karyawan: <b>${escapeHtml(e.employment_status||'BELUM DIKETAHUI')}</b></p></div>
+<div class="detail-block workflow-block evaluation-block"><h4>1. FORM EVALUASI <span class="status ${e.evaluation_status==='Selesai'?'done':'warning'}">${escapeHtml(e.evaluation_status)}</span></h4><label>Status Evaluasi<select id="evStatus"><option ${e.evaluation_status==='Belum dimulai'?'selected':''}>Belum dimulai</option><option ${e.evaluation_status==='Dalam proses'?'selected':''}>Dalam proses</option><option ${e.evaluation_status==='Selesai'?'selected':''}>Selesai</option></select></label><label>Tanggal Evaluasi<input id="evDate" type="date" value="${e.evaluation_date||''}"></label><label>Hasil Evaluasi<textarea id="evResult">${escapeHtml(e.evaluation_result||'')}</textarea></label></div>
+<div class="detail-block workflow-block coaching-block"><h4>2. PEMBINAAN</h4><label>Status Pembinaan<select id="coStatus"><option ${e.coaching_status==='Belum dimulai'?'selected':''}>Belum dimulai</option><option ${e.coaching_status==='Dalam proses'?'selected':''}>Dalam proses</option><option ${e.coaching_status==='Selesai'?'selected':''}>Selesai</option></select></label><label>Tanggal Pembinaan<input id="coDate" type="date" value="${e.coaching_date||''}"></label><label>Catatan Pembinaan<textarea id="coNotes">${escapeHtml(e.coaching_notes||'')}</textarea></label></div>
+<div class="detail-block workflow-block signing-block"><h4>3. TTD PKWT</h4><label>Status Tanda Tangan<select id="signStatus"><option ${e.signing_status==='Belum dimulai'?'selected':''}>Belum dimulai</option><option ${e.signing_status==='Dalam proses'?'selected':''}>Dalam proses</option><option ${e.signing_status==='Selesai'?'selected':''}>Selesai</option></select></label><label>Tanggal TTD<input id="signDate" type="date" value="${e.signing_date||''}"></label><div class="ct-box"><b>Kontrak baru (otomatis saat TTD Selesai, bisa diubah)</b><label>Onboarding kontrak baru<input id="ctEff" type="date" value="${nextContract(e).eff}" oninput="ctSync()"></label><label>Akhir kontrak baru<input id="ctEnd" type="date" value="${nextContract(e).end}"></label></div><label>Catatan TTD<textarea id="signNotes">${escapeHtml(e.signing_notes||'')}</textarea></label></div><div class="wiz-foot"><div class="wf-left"><button class="secondary-btn danger" onclick="deleteEmployee(${e.id})">Hapus</button><button class="secondary-btn" onclick="editEmployee(${e.id})">Edit Data Utama</button></div><div class="wf-right"><button class="secondary-btn" id="wizPrev" onclick="wizGo(-1)">← Kembali</button><button class="secondary-btn" id="wizSave" onclick="saveDetail(${e.id})">Simpan</button><button class="secondary-btn" id="wizNext" onclick="wizGo(1)">Selanjutnya →</button></div></div>`;{const i=STG.findIndex(s=>e[s[0]]!=='Selesai');wizCur=wizStep=i<0?2:i}wizShow();$('detailBackdrop').hidden=false;};
+window.saveDetail=async(id)=>{try{const e=employees.find(x=>x.id===id),n=STG[wizStep][2],back=wizStep<wizCur;
+ const b={evaluation_status:$('evStatus').value,evaluation_date:$('evDate').value||null,evaluation_result:$('evResult').value,coaching_status:$('coStatus').value,coaching_date:$('coDate').value||null,coaching_notes:$('coNotes').value,signing_status:$('signStatus').value,signing_date:$('signDate').value||null,signing_notes:$('signNotes').value};
+ let renewed=null;if(!back&&b.signing_status==='Selesai'&&e.signing_status!=='Selesai'&&e.end_date){const ce=$('ctEff').value,cn=$('ctEnd').value;if(!ce||!cn||cn<=ce)throw new Error('Isi tanggal kontrak baru dengan benar (akhir harus setelah onboarding).');Object.assign(b,renewPatch(e,ce,cn,b.signing_date));renewed=[ce,cn]}
+  if(back){if(b[STG[wizStep][0]]==='Selesai')b[STG[wizStep][0]]='Dalam proses';
+  for(let j=wizStep+1;j<3;j++){b[STG[j][0]]='Belum dimulai';b[STG[j][1]]=null}}
+ await api(String(id),{method:'PATCH',body:JSON.stringify(b)});$('detailBackdrop').hidden=true;await load();toast(renewed?`${e.employee_name}: kontrak baru ${fmt(renewed[0])} – ${fmt(renewed[1])}.`:back?`${e.employee_name} dikembalikan ke tahap ${n}.`:'Progres PKWT berhasil diperbarui.')}catch(x){toast(x.message)}};
+window.editEmployee=(id)=>{const e=employees.find(x=>x.id===id);$('detailBackdrop').hidden=true;openForm(e)};
+window.deleteEmployee=async(id)=>{{const e0=employees.find(x=>x.id===id);if(!await askConfirm('Hapus data karyawan?',`Data ${e0?e0.employee_name:'karyawan ini'} akan dihapus permanen dan tidak bisa dikembalikan.`,'Hapus'))return}try{await api(String(id),{method:'DELETE'});$('detailBackdrop').hidden=true;await load();toast('Data berhasil dihapus.')}catch(e){toast(e.message)}};
+$('employeeForm').addEventListener('submit',async ev=>{ev.preventDefault();const id=$('employeeId').value;const body={nip:$('nip').value,employee_name:$('employeeName').value,effective_date:$('effectiveDate').value||null,end_date:$('endDate').value||null,employment_status:$('employmentStatus').value,notes:$('notes').value};try{await api(id||'',{method:id?'PATCH':'POST',body:JSON.stringify(body)});closeForm();await load();toast('Data karyawan berhasil disimpan.')}catch(e){toast(e.message)}});
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));$('addTop').onclick=$('addButton').onclick=()=>openForm();$('closeModal').onclick=$('cancelModal').onclick=closeForm;$('closeDetail').onclick=()=>$('detailBackdrop').hidden=true;$('refreshBtn').onclick=load;$('seeAll').onclick=()=>showView('employees'); if($('seeAllReminder')) $('seeAllReminder').onclick=()=>showView('employees');$('searchInput').oninput=filterEmployees;$('filterStatus').onchange=filterEmployees;
+$('endDate').addEventListener('change',()=>{$('reminderDate').value=reminderFromEnd($('endDate').value)});
+$('employmentStatus').addEventListener('change',()=>{if($('employmentStatus').value!=='PKWT')$('reminderDate').value='';else $('reminderDate').value=reminderFromEnd($('endDate').value)});
+function excelDateToIso(v){
+  if(v===null || v===undefined || v==='') return null;
+  if(v instanceof Date && !isNaN(v)) {
+    return new Date(Date.UTC(v.getFullYear(),v.getMonth(),v.getDate())).toISOString().slice(0,10);
+  }
+  if(typeof v==='number'){
+    // Excel serial date
+    const d = new Date(Date.UTC(1899,11,30) + v*86400000);
+    return isNaN(d) ? null : d.toISOString().slice(0,10);
+  }
+  const s=String(v).trim();
+  if(!s) return null;
+  const low=s.toUpperCase();
+  if(['TETAP','RESIGN','TIDAK PERPANJANG','TIDAK PERPANJANG KONTRAK'].some(x=>low===x)) return null;
+
+  // yyyy-mm-dd / dd-mm-yyyy / dd/mm/yyyy
+  let m=s.match(/^(\\d{4})[-\\/]([0-9]{1,2})[-\\/]([0-9]{1,2})$/);
+  if(m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m=s.match(/^(\\d{1,2})[-\\/]([0-9]{1,2})[-\\/](\\d{4})$/);
+  if(m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+
+  const months={
+    JANUARI:0,FEBRUARI:1,MARET:2,APRIL:3,MEI:4,JUNI:5,JULI:6,AGUSTUS:7,
+    SEPTEMBER:8,OKTOBER:9,NOVEMBER:10,DESEMBER:11,
+    JANUARY:0,FEBRUARY:1,MARCH:2,APRIL:3,MAY:4,JUNE:5,JULY:6,AUGUST:7,
+    SEPTEMBER:8,OCTOBER:9,NOVEMBER:10,DECEMBER:11
+  };
+  const p=s.toUpperCase().replace(/,/g,'').split(/\\s+/);
+  if(p.length>=3 && months[p[1]]!==undefined){
+    const d=new Date(Date.UTC(Number(p[2]),months[p[1]],Number(p[0])));
+    return isNaN(d)?null:d.toISOString().slice(0,10);
+  }
+  const d=new Date(s);
+  return isNaN(d)?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())).toISOString().slice(0,10);
+}
+
+function normalizeExcelHeader(v){
+  return String(v??'').trim().toLowerCase().replace(/\\s+/g,' ');
+}
+
+function normalizeEmploymentStatus(eff,end,rem){
+  const vals=[eff,end,rem].map(v=>String(v??'').trim().toUpperCase());
+  if(vals.some(v=>v==='TETAP')) return 'TETAP';
+  if(vals.some(v=>v==='RESIGN')) return 'RESIGN';
+  if(vals.some(v=>v==='TIDAK PERPANJANG' || v==='TIDAK PERPANJANG KONTRAK')) return 'TIDAK PERPANJANG';
+  return 'PKWT';
+}
+
+async function importExcelFile(file){
+  if(typeof XLSX==='undefined') throw new Error('Modul pembaca Excel belum termuat. Pastikan perangkat terhubung ke internet.');
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf,{type:'array',cellDates:true});
+  const ws=wb.Sheets[wb.SheetNames[0]];
+  if(!ws) throw new Error('Sheet Excel tidak ditemukan.');
+  const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+  if(!rows.length) throw new Error('File Excel kosong.');
+  const headers=rows[0].map(normalizeExcelHeader);
+  const idx={
+    nip:headers.findIndex(x=>x==='nip'),
+    name:headers.findIndex(x=>x==='nama'),
+    effective:headers.findIndex(x=>x.startsWith('tanggal efektif')),
+    end:headers.findIndex(x=>x.startsWith('tanggal berakhir')),
+    reminder:headers.findIndex(x=>x.startsWith('reminder notification'))
+  };
+  if(idx.name<0||idx.nip<0||idx.effective<0||idx.end<0){
+    throw new Error('Format Excel tidak sesuai template. Kolom yang dibutuhkan: No, NIP, Nama, Tanggal efektif, Tanggal berakhir PKWT.');
+  }
+  const imported=[];
+  rows.slice(1).forEach((r,i)=>{
+    const name=String(r[idx.name]??'').trim();
+    if(!name) return;
+    const effRaw=r[idx.effective],endRaw=r[idx.end],remRaw=idx.reminder>=0?r[idx.reminder]:'';
+    const status=normalizeEmploymentStatus(effRaw,endRaw,remRaw);
+    const eff=status==='PKWT'?excelDateToIso(effRaw):null;
+    const end=status==='PKWT'?excelDateToIso(endRaw):null;
+    let nip=String(r[idx.nip]??'').trim();
+    if(!nip) nip='VERIFIKASI-'+String(i+1).padStart(3,'0');
+    imported.push({...BLANK,nip,employee_name:name,effective_date:eff,end_date:end,
+      reminder_date:status==='PKWT'&&end?reminderFromEnd(end):null,employment_status:status});
+  });
+  if(!imported.length) throw new Error('Tidak ada data karyawan yang dapat diimpor.');
+  const ok=await askConfirm('Import data Excel?',
+    `Ditemukan ${imported.length} karyawan. Seluruh data yang ada di database akan DIGANTI dengan data dari Excel.`,'Import');
+  if(!ok) return;
+  await api('bulk',{method:'POST',body:JSON.stringify({items:imported})});
+  await load();
+  toast(`Berhasil import ${imported.length} karyawan ke database.`);
+}
+const chooseExcel=()=> $('excelFile').click();
+$('importTop').onclick=$('importButton').onclick=chooseExcel;
+$('excelFile').addEventListener('change',async()=>{
+  const file=$('excelFile').files?.[0];
+  if(!file) return;
+  try{await importExcelFile(file)}catch(e){toast('Import Excel gagal: '+e.message)}finally{$('excelFile').value=''}
+});
+// Tombol import hanya tampil bila server mengizinkan (variabel IMPORT_ENABLED=true).
+(async()=>{try{const s=await api('import-status');if(!s.enabled)document.querySelectorAll('.import-trigger').forEach(b=>b.hidden=true)}catch(e){document.querySelectorAll('.import-trigger').forEach(b=>b.hidden=true)}})();
+$('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});load();
+</script>
+</body></html>
